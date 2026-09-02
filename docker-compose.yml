@@ -1,0 +1,23 @@
+services:
+  caddy:
+    build: .
+    container_name: caddy
+    environment:
+      - CADDY_EMAIL=${CADDY_EMAIL}
+      - DIGITALOCEAN_API_TOKEN=${DIGITALOCEAN_API_TOKEN}
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks:
+      - caddynet
+
+volumes:
+  caddy_data:
+
+networks:
+  caddynet:
+    name: caddynet
